@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-size: 13px;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 13.5px;
+    }
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background-color: #03050c;
+    color: #f0f9ff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Vazirmatn', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision Obsidian-Amber-Sapphire Grid Backdrop */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 30%, transparent 100%);
+}
+
+@keyframes flame-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.72));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.92));
+  }
+}
+
+@keyframes ecg-sweep {
+  0% {
+    stroke-dashoffset: 220;
+    opacity: 0.45;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -220;
+    opacity: 0.45;
+  }
+}
+
+@keyframes brand-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-heartbeat {
+  animation: flame-pulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-ecg-line {
+  stroke-dasharray: 220;
+  animation: ecg-sweep 3s linear infinite;
+}
+
+.brand-gradient-text {
+  background: linear-gradient(110deg, #ffffff 0%, #bae6fd 32%, #fde68a 58%, #fb923c 82%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 6px rgba(2, 6, 18, 0.85));
+  animation: brand-shimmer 6s ease-in-out infinite;
+}
+
+/* Signature Readable Text & Icon Halo over Crystal Glass */
+.crystal-text-shadow {
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 1),
+    0 0 4px rgba(0, 0, 0, 0.98),
+    0 0 10px rgba(2, 6, 18, 0.95);
+}
+
+/* Razor-Clear Crystal Glass Surfaces (Zero Matte Blur, High Contrast) */
+.neon-panel-surface {
+  position: relative;
+  background: linear-gradient(155deg, rgba(3, 6, 18, 0.08) 0%, rgba(2, 5, 14, 0.12) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(245, 158, 11, 0.35),
+    0 16px 36px -10px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 1),
+    0 0 4px rgba(0, 0, 0, 0.98),
+    0 0 10px rgba(0, 0, 0, 0.94);
+}
+
+.neon-panel-surface svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
+
+.neon-panel-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 92% 14%, rgba(249, 115, 22, 0.08), transparent 44%),
+    radial-gradient(circle at 10% 88%, rgba(14, 165, 233, 0.08), transparent 48%),
+    linear-gradient(155deg, rgba(4, 8, 22, 0.1) 0%, rgba(2, 5, 15, 0.14) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 16px 38px -12px rgba(249, 115, 22, 0.2);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 1),
+    0 0 4px rgba(0, 0, 0, 0.98),
+    0 0 10px rgba(0, 0, 0, 0.94);
+}
+
+.neon-panel-surface svg,
+.neon-panel-hero svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.92));
+}
+
+.neon-panel-surface input,
+.neon-panel-surface select,
+.neon-panel-surface textarea,
+.neon-panel-hero input,
+.neon-panel-hero select,
+.neon-panel-hero textarea {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98);
+}
+
+/* Ensure all text inside crystal panels has strong readable contrast and halo */
+.neon-panel-surface p,
+.neon-panel-surface span,
+.neon-panel-surface div,
+.neon-panel-hero p,
+.neon-panel-hero span,
+.neon-panel-hero div {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.96), 0 0 6px rgba(0, 0, 0, 0.9);
+}
+
+.neon-panel-glow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    0 0 0 1px rgba(251, 191, 36, 0.62),
+    0 16px 38px -12px rgba(249, 115, 22, 0.38),
+    0 8px 24px -10px rgba(14, 165, 233, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-heartbeat,
+  .animate-ecg-line,
+  .brand-gradient-text {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek amber-sapphire scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #03050c;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.34);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
